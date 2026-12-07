@@ -62,6 +62,16 @@ body{margin:0;background:#E6E0E9;font-family:'Inter',system-ui,sans-serif;color:
 /* ---------- screen styles carried over from each canvas screen ---------- */
 .sc-welcome a{text-decoration:none;color:inherit}
 .sc-welcome button{font-family:inherit}
+.sc-sign-in a{text-decoration:none;color:inherit}
+.sc-sign-in button,.sc-sign-in input{font-family:inherit}
+.sc-forgot-password a{text-decoration:none;color:inherit}
+.sc-forgot-password button,.sc-forgot-password input{font-family:inherit}
+.sc-check-email a{text-decoration:none;color:inherit}
+.sc-check-email button,.sc-check-email input{font-family:inherit}
+.sc-reset-password a{text-decoration:none;color:inherit}
+.sc-reset-password button,.sc-reset-password input{font-family:inherit}
+.sc-password-updated a{text-decoration:none;color:inherit}
+.sc-password-updated button,.sc-password-updated input{font-family:inherit}
 .sc-account a{text-decoration:none;color:inherit}
 .sc-account button,.sc-account input{font-family:inherit}
 .sc-pairing a{text-decoration:none;color:inherit}
@@ -116,7 +126,7 @@ body{margin:0;background:#E6E0E9;font-family:'Inter',system-ui,sans-serif;color:
 <div id="overview">
   <div class="ov-head">
     <h1>Smart Wearable Safety – interactive prototype</h1>
-    <p>21 screens in 3 sections. Click a screen to open it in Prototype mode, where links, forms and buttons work. This is a simulation: all data is fictional, and no real SMS, call or location is used.</p>
+    <p>26 screens in 3 sections. Click a screen to open it in Prototype mode, where links, forms and buttons work. This is a simulation: all data is fictional, and no real SMS, call or location is used.</p>
     <div class="ov-tools"><label for="zoom">Screen size</label>
       <select id="zoom"><option value="0.3">30%</option><option value="0.45">45%</option><option value="0.6">60%</option><option value="0.8">80%</option><option value="1">100%</option></select></div>
   </div>
@@ -143,9 +153,154 @@ body{margin:0;background:#E6E0E9;font-family:'Inter',system-ui,sans-serif;color:
 <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #4A4156">Your bracelet sends an alert and your location to the people you trust, even without your phone.</p>
 <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 10px">
 <a href="#/account" style="height: 54px; border-radius: 16px; background: #4B2A5F; color: #FFFFFF; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center">Get started</a>
-<a href="#/home" style="height: 54px; border-radius: 16px; border: 1.5px solid #D9CFDD; color: #4B2A5F; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center">I already have an account</a>
+<a href="#/sign-in" style="height: 54px; border-radius: 16px; border: 1.5px solid #D9CFDD; color: #4B2A5F; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center">I already have an account</a>
 </div>
 </div>
+</div>
+</section>
+<section class="screen sc-sign-in" id="s-sign-in" data-id="sign-in" style="--h:844" hidden aria-label="01B Sign in">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FBF7F4; padding: 56px 24px 40px 24px; display: flex; flex-direction: column; gap: 24px; font-family: 'Inter', system-ui, sans-serif; color: #231B2E">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<a href="#/welcome" aria-label="Back" style="width: 44px; height: 44px; border-radius: 22px; background: #EDE5EF; display: flex; align-items: center; justify-content: center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4B2A5F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.5px">Welcome back</h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A4156">Sign in to manage your bracelet and your trusted contacts.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="sign-in-email" style="font-size: 14px; font-weight: 600">Email</label>
+<input id="sign-in-email" type="email" placeholder="name@email.com" data-bind="sign-in.email" autocomplete="off" style="height: 52px; box-sizing: border-box; border-radius: 14px; border: 1.5px solid #CFC4D4; background: #FFFFFF; padding: 0 16px; font-size: 16px; color: #231B2E">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="sign-in-pwd" style="font-size: 14px; font-weight: 600">Password</label>
+<div style="position: relative">
+<input id="sign-in-pwd" type="password" placeholder="Your password" data-bind="sign-in.pwd" autocomplete="off" style="width: 100%; height: 52px; box-sizing: border-box; border-radius: 14px; border: 1.5px solid #CFC4D4; background: #FFFFFF; padding: 0 16px; font-size: 16px; color: #231B2E; padding-right: 76px">
+
+<button type="button" data-action="toggle" style="position: absolute; right: 4px; top: 4px; height: 44px; padding: 0 12px; border: none; background: transparent; font-size: 14px; font-weight: 600; color: #4B2A5F; cursor: pointer">
+<div data-if="hidePwd" style="display:contents">Show</div>
+<div data-if="showPwd" style="display:contents">Hide</div>
+</button>
+</div>
+</div>
+<div style="display: flex; justify-content: flex-end"><a href="#/forgot-password" style="font-size: 14px; color: #4B2A5F; font-weight: 600; text-decoration: underline">Forgot password?</a></div>
+</div>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; line-height: 1.45; color: #6B6277; text-align: center">Prototype only: any valid email and password will work. Nothing is sent or stored.</div>
+<div data-if="canSignIn" style="display:contents">
+<a href="#/home" style="height: 54px; border-radius: 16px; background: #4B2A5F; color: #FFFFFF; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center">Sign in</a>
+</div>
+<div data-if="cannotSignIn" style="display:contents">
+<button type="button" disabled aria-disabled="true" style="height: 54px; border-radius: 16px; border: none; background: #E3DAE6; color: #5E5468; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center">Sign in</button>
+</div>
+<div style="text-align: center; font-size: 15px; color: #4A4156">Don't have an account? <a href="#/account" style="color: #4B2A5F; font-weight: 600; text-decoration: underline">Sign up</a></div>
+</div>
+</div>
+</section>
+<section class="screen sc-forgot-password" id="s-forgot-password" data-id="forgot-password" style="--h:844" hidden aria-label="01C Forgot password">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FBF7F4; padding: 56px 24px 40px 24px; display: flex; flex-direction: column; gap: 24px; font-family: 'Inter', system-ui, sans-serif; color: #231B2E">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<a href="#/sign-in" aria-label="Back" style="width: 44px; height: 44px; border-radius: 22px; background: #EDE5EF; display: flex; align-items: center; justify-content: center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4B2A5F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.5px">Forgot your password?</h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A4156">Enter the email linked to your account and we will send you a link to reset it.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="forgot-password-email" style="font-size: 14px; font-weight: 600">Email</label>
+<input id="forgot-password-email" type="email" placeholder="name@email.com" data-bind="forgot-password.email" autocomplete="off" style="height: 52px; box-sizing: border-box; border-radius: 14px; border: 1.5px solid #CFC4D4; background: #FFFFFF; padding: 0 16px; font-size: 16px; color: #231B2E">
+</div>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 14px">
+<div data-if="canSend" style="display:contents">
+<a href="#/check-email" style="height: 54px; border-radius: 16px; background: #4B2A5F; color: #FFFFFF; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center">Send reset link</a>
+</div>
+<div data-if="cannotSend" style="display:contents">
+<button type="button" disabled aria-disabled="true" style="height: 54px; border-radius: 16px; border: none; background: #E3DAE6; color: #5E5468; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center">Send reset link</button>
+</div>
+<div style="text-align: center; font-size: 15px"><a href="#/sign-in" style="color: #4B2A5F; font-weight: 600; text-decoration: underline">Back to sign in</a></div>
+</div>
+</div>
+</section>
+<section class="screen sc-check-email" id="s-check-email" data-id="check-email" style="--h:844" hidden aria-label="01D Check your email">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FBF7F4; padding: 56px 24px 40px 24px; display: flex; flex-direction: column; gap: 24px; font-family: 'Inter', system-ui, sans-serif; color: #231B2E">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<a href="#/forgot-password" aria-label="Back" style="width: 44px; height: 44px; border-radius: 22px; background: #EDE5EF; display: flex; align-items: center; justify-content: center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4B2A5F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+</a>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 20px; padding-top: 24px">
+<div style="width: 88px; height: 88px; border-radius: 44px; background: #EDE5EF; display: flex; align-items: center; justify-content: center">
+<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#4B2A5F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M3.5 7.5l8.5 6 8.5-6"></path></svg>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center">
+<h1 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 700; letter-spacing: -0.5px">Check your email</h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A4156">If an account exists for the email you entered, we have sent a link to reset your password. The link expires after 30 minutes.</p>
+</div>
+</div>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; line-height: 1.45; color: #6B6277; text-align: center">Prototype only: no email is actually sent. Use the button below to open the reset link.</div>
+<a href="#/reset-password" style="height: 54px; border-radius: 16px; background: #4B2A5F; color: #FFFFFF; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center">Open reset link</a>
+<div style="text-align: center; font-size: 15px"><a href="#/sign-in" style="color: #4B2A5F; font-weight: 600; text-decoration: underline">Back to sign in</a></div>
+</div>
+</div>
+</section>
+<section class="screen sc-reset-password" id="s-reset-password" data-id="reset-password" style="--h:844" hidden aria-label="01E Reset password">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FBF7F4; padding: 56px 24px 40px 24px; display: flex; flex-direction: column; gap: 24px; font-family: 'Inter', system-ui, sans-serif; color: #231B2E">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<a href="#/check-email" aria-label="Back" style="width: 44px; height: 44px; border-radius: 22px; background: #EDE5EF; display: flex; align-items: center; justify-content: center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4B2A5F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.5px">Create a new password</h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A4156">Choose a password with at least 8 characters.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="reset-password-npwd" style="font-size: 14px; font-weight: 600">New password</label>
+<div style="position: relative">
+<input id="reset-password-npwd" type="password" placeholder="At least 8 characters" data-bind="reset-password.npwd" autocomplete="off" style="width: 100%; height: 52px; box-sizing: border-box; border-radius: 14px; border: 1.5px solid #CFC4D4; background: #FFFFFF; padding: 0 16px; font-size: 16px; color: #231B2E; padding-right: 76px">
+
+<button type="button" data-action="toggle" style="position: absolute; right: 4px; top: 4px; height: 44px; padding: 0 12px; border: none; background: transparent; font-size: 14px; font-weight: 600; color: #4B2A5F; cursor: pointer">
+<div data-if="hidePwd" style="display:contents">Show</div>
+<div data-if="showPwd" style="display:contents">Hide</div>
+</button>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="reset-password-cpwd" style="font-size: 14px; font-weight: 600">Confirm new password</label>
+<input id="reset-password-cpwd" type="password" placeholder="Repeat the password" data-bind="reset-password.cpwd" autocomplete="off" style="height: 52px; box-sizing: border-box; border-radius: 14px; border: 1.5px solid #CFC4D4; background: #FFFFFF; padding: 0 16px; font-size: 16px; color: #231B2E">
+</div>
+<div data-if="mismatch" style="display:contents">
+<div style="font-size: 13px; font-weight: 500; color: #A33A25">Passwords do not match.</div>
+</div>
+</div>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 12px">
+<div data-if="canUpdate" style="display:contents">
+<a href="#/password-updated" style="height: 54px; border-radius: 16px; background: #4B2A5F; color: #FFFFFF; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center">Update password</a>
+</div>
+<div data-if="cannotUpdate" style="display:contents">
+<button type="button" disabled aria-disabled="true" style="height: 54px; border-radius: 16px; border: none; background: #E3DAE6; color: #5E5468; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center">Update password</button>
+</div>
+</div>
+</div>
+</section>
+<section class="screen sc-password-updated" id="s-password-updated" data-id="password-updated" style="--h:844" hidden aria-label="01F Password updated">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FBF7F4; padding: 56px 24px 40px 24px; display: flex; flex-direction: column; gap: 24px; font-family: 'Inter', system-ui, sans-serif; color: #231B2E">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding-bottom: 40px">
+<div style="width: 88px; height: 88px; border-radius: 44px; background: #E3F1EE; display: flex; align-items: center; justify-content: center">
+<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#17695D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l3 3 5-6"></path></svg>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center">
+<h1 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 700; letter-spacing: -0.5px">Password updated</h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A4156">You can now sign in with your new password.</p>
+</div>
+</div>
+<a href="#/sign-in" style="height: 54px; border-radius: 16px; background: #4B2A5F; color: #FFFFFF; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center">Back to sign in</a>
 </div>
 </section>
 <section class="screen sc-account" id="s-account" data-id="account" style="--h:844" hidden aria-label="02 Create account">
@@ -1250,7 +1405,7 @@ Call emergency services</button>
 <script>
 (function(){
 'use strict';
-var SCREENS = [{"id": "welcome", "title": "01 Welcome", "section": "wearer", "h": 844}, {"id": "account", "title": "02 Create account", "section": "wearer", "h": 844}, {"id": "pairing", "title": "03 Pair bracelet", "section": "wearer", "h": 844}, {"id": "home", "title": "04 Home", "section": "wearer", "h": 844}, {"id": "contacts", "title": "05 Trusted contacts", "section": "wearer", "h": 844}, {"id": "add-contact", "title": "06 Add contact", "section": "wearer", "h": 844}, {"id": "device", "title": "07 Device settings", "section": "wearer", "h": 844}, {"id": "history", "title": "08 Alert history", "section": "wearer", "h": 844}, {"id": "settings", "title": "11 Settings", "section": "wearer", "h": 844}, {"id": "terms", "title": "09 Terms and Conditions", "section": "legal", "h": 1700}, {"id": "privacy", "title": "10 Privacy Policy", "section": "legal", "h": 2000}, {"id": "invite-sms", "title": "12A Invitation SMS", "section": "recipient", "h": 844}, {"id": "invite-page", "title": "12B Invitation page", "section": "recipient", "h": 844}, {"id": "invite-accepted", "title": "12C Invitation accepted", "section": "recipient", "h": 844}, {"id": "emergency-sms", "title": "13 Emergency SMS received", "section": "recipient", "h": 844}, {"id": "call-incoming", "title": "14A Incoming automated call", "section": "recipient", "h": 844}, {"id": "call-active", "title": "14B Call answered", "section": "recipient", "h": 844}, {"id": "alert-details", "title": "15 Alert details and location", "section": "recipient", "h": 844}, {"id": "alert-no-location", "title": "15B Location unavailable", "section": "recipient", "h": 844}, {"id": "acknowledged", "title": "16 Alert acknowledged", "section": "recipient", "h": 844}, {"id": "test-sms", "title": "17 Test alert received", "section": "recipient", "h": 844}];
+var SCREENS = [{"id": "welcome", "title": "01 Welcome", "section": "wearer", "h": 844}, {"id": "sign-in", "title": "01B Sign in", "section": "wearer", "h": 844}, {"id": "forgot-password", "title": "01C Forgot password", "section": "wearer", "h": 844}, {"id": "check-email", "title": "01D Check your email", "section": "wearer", "h": 844}, {"id": "reset-password", "title": "01E Reset password", "section": "wearer", "h": 844}, {"id": "password-updated", "title": "01F Password updated", "section": "wearer", "h": 844}, {"id": "account", "title": "02 Create account", "section": "wearer", "h": 844}, {"id": "pairing", "title": "03 Pair bracelet", "section": "wearer", "h": 844}, {"id": "home", "title": "04 Home", "section": "wearer", "h": 844}, {"id": "contacts", "title": "05 Trusted contacts", "section": "wearer", "h": 844}, {"id": "add-contact", "title": "06 Add contact", "section": "wearer", "h": 844}, {"id": "device", "title": "07 Device settings", "section": "wearer", "h": 844}, {"id": "history", "title": "08 Alert history", "section": "wearer", "h": 844}, {"id": "settings", "title": "11 Settings", "section": "wearer", "h": 844}, {"id": "terms", "title": "09 Terms and Conditions", "section": "legal", "h": 1700}, {"id": "privacy", "title": "10 Privacy Policy", "section": "legal", "h": 2000}, {"id": "invite-sms", "title": "12A Invitation SMS", "section": "recipient", "h": 844}, {"id": "invite-page", "title": "12B Invitation page", "section": "recipient", "h": 844}, {"id": "invite-accepted", "title": "12C Invitation accepted", "section": "recipient", "h": 844}, {"id": "emergency-sms", "title": "13 Emergency SMS received", "section": "recipient", "h": 844}, {"id": "call-incoming", "title": "14A Incoming automated call", "section": "recipient", "h": 844}, {"id": "call-active", "title": "14B Call answered", "section": "recipient", "h": 844}, {"id": "alert-details", "title": "15 Alert details and location", "section": "recipient", "h": 844}, {"id": "alert-no-location", "title": "15B Location unavailable", "section": "recipient", "h": 844}, {"id": "acknowledged", "title": "16 Alert acknowledged", "section": "recipient", "h": 844}, {"id": "test-sms", "title": "17 Test alert received", "section": "recipient", "h": 844}];
 var SECTIONS = [
   {key:'wearer', name:'Companion App – Wearer Experience'},
   {key:'legal', name:'Legal & Privacy'},
@@ -1261,19 +1416,42 @@ function $(s, r){ return (r||document).querySelector(s); }
 function $$(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
 
 /* ---------- simulated app logic (same rules as the canvas screens) ---------- */
-var st = {fname:'', email:'', pwd:'', terms:false, call:false, declined:false};
+var st = {fname:'', email:'', pwd:'', terms:false, call:false, declined:false, show:{}};
+var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+function val(k){ return st[k] || ''; }
 var scaler = $('#scaler');
 function isValid(){
   return st.fname.trim().length > 0 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(st.email.trim()) && st.pwd.length >= 8 && st.terms;
 }
 function applyLogic(){
   var v = isValid();
+  /* simulated sign-in and password recovery (no real authentication, nothing is stored or sent) */
+  var okSignIn = EMAIL_RE.test(val('sign-in.email').trim()) && val('sign-in.pwd').length > 0;
+  var okSend = EMAIL_RE.test(val('forgot-password.email').trim());
+  var np = val('reset-password.npwd'), cp = val('reset-password.cpwd');
+  var okUpdate = np.length >= 8 && np === cp, mismatch = cp.length > 0 && np !== cp;
+  $$('[data-bind]', scaler).forEach(function(el){
+    var k = el.getAttribute('data-bind');
+    if(el.type !== 'checkbox' && k.indexOf('.') > -1 && el.value !== val(k)) el.value = val(k);
+  });
+  $$('[data-bind$=".pwd"],[data-bind$=".npwd"]', scaler).forEach(function(el){
+    el.type = st.show[el.closest('.screen').getAttribute('data-id')] ? 'text' : 'password';
+  });
   $$('[data-if]', scaler).forEach(function(el){
-    var k = el.getAttribute('data-if'), show = true;
+    var k = el.getAttribute('data-if'), show = true, sid = el.closest('.screen').getAttribute('data-id');
     if(k === 'canContinue') show = v;
     else if(k === 'cannotContinue') show = !v;
     else if(k === 'pending') show = !st.declined;
     else if(k === 'declined') show = st.declined;
+    else if(k === 'showPwd') show = !!st.show[sid];
+    else if(k === 'hidePwd') show = !st.show[sid];
+    else if(k === 'canSignIn') show = okSignIn;
+    else if(k === 'cannotSignIn') show = !okSignIn;
+    else if(k === 'canSend') show = okSend;
+    else if(k === 'cannotSend') show = !okSend;
+    else if(k === 'canUpdate') show = okUpdate;
+    else if(k === 'cannotUpdate') show = !okUpdate;
+    else if(k === 'mismatch') show = mismatch;
     el.style.display = show ? 'contents' : 'none';
   });
   $$('[data-callrow]', scaler).forEach(function(el){ el.style.borderColor = st.call ? '#4B2A5F' : '#CFC4D4'; });
@@ -1295,7 +1473,11 @@ function toast(msg){
 var stack = [];   // previous screens, used by the back arrows of Terms and Privacy
 scaler.addEventListener('click', function(e){
   var act = e.target.closest('[data-action]');
-  if(act){ st.declined = act.getAttribute('data-action') === 'decline'; applyLogic(); return; }
+  if(act){
+    var a = act.getAttribute('data-action');
+    if(a === 'toggle'){ var sid = act.closest('.screen').getAttribute('data-id'); st.show[sid] = !st.show[sid]; applyLogic(); return; }
+    st.declined = a === 'decline'; applyLogic(); return;
+  }
   var back = e.target.closest('[data-back]');
   if(back && stack.length){ e.preventDefault(); location.hash = '#/' + stack[stack.length-1]; return; }
   var btn = e.target.closest('button');
